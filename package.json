@@ -1,0 +1,12 @@
+{
+  "name": "cloudnav-baota",
+  "version": "1.8.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
