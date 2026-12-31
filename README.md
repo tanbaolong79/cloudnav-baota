@@ -90,7 +90,7 @@ CloudNav（云航）个人导航站的 **宝塔面板 / 自托管部署改造版
   - **国外**：访问国外网站使用的出口 IP 及归属地
   - **谷歌**：访问 Google 使用的出口 IP 及归属地
 - IP 地址单独一列左对齐，国家/地区单独一列右对齐，格式为 `国家简称 · 城市`，例如 `中国 · 广州`、`中国 · 香港`、`美国 · 纽约`
-- 后端新增 `/api/geo`：优先请求 `ip-api.com` 中文数据，失败回退 `ipwho.is`；国内 IP 使用 `myip.ipip.net`，国外 IP 结合 `ipinfo.io`
+- 后端新增 `/api/geo`：优先请求 `ip-api.com` 中文数据，失败回退 `ipwho.is`；国内 IP 使用 `myip.ipip.net`，国外 IP 多源自动回退（`ipwho.is` / `ip.sb` / Cloudflare / `ipinfo.io`）；谷歌单独检测连通性，出口查询失败时不再错误回退为国内 IP
 - 对相同 IP 做去重，共用一次归属地查询结果
 
 ## 技术栈
